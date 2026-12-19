@@ -1,9 +1,9 @@
 #!/bin/bash
-# Build atari800 with AI interface
+# Build atari800 with AI interface (Linux/macOS)
 
 set -e
 
-cd /tmp/atari800_src
+cd "$(dirname "$0")"
 
 # Run autoconf if needed
 if [ ! -f configure ]; then
@@ -16,18 +16,7 @@ echo "Configuring with SDL 1.2..."
 ./configure \
     --with-video=sdl \
     --with-sound=sdl \
-    SDL_CONFIG=/opt/homebrew/bin/sdl-config \
     CFLAGS="-O2 -g"
-
-# Add ai_interface.o to the build
-# Patch the Makefile after configure generates it
-if [ -f src/Makefile ]; then
-    # Add ai_interface.c to sources
-    if ! grep -q "ai_interface" src/Makefile; then
-        sed -i.bak 's/SRCS = /SRCS = ai_interface.c /' src/Makefile
-        echo "Added ai_interface.c to Makefile"
-    fi
-fi
 
 # Build
 echo "Building..."
